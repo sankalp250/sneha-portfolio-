@@ -649,121 +649,136 @@ async function main() {
         (p) => p.manifest.role === "design-system" && p.status !== "already-attached",
       );
 
-      let projectPatch = client.patch(activeProjectDoc._id);
+      // Sanity HTTP patches support only one `insert` operation per patch object,
+      // so commit each array field as its own patch inside a single atomic transaction.
+      const projectTx = client.transaction();
       let didMutateProject = false;
 
       if (coverPlan?.existingAssetId) {
-        projectPatch = projectPatch.set({
-          coverImage: {
-            _type: "image",
-            asset: { _type: "reference", _ref: coverPlan.existingAssetId },
-            alt: coverPlan.manifest.alt,
-            ...(coverPlan.manifest.caption ? { caption: coverPlan.manifest.caption } : {}),
-            aspectRatio: coverPlan.manifest.aspectRatio ?? "4/3",
-          },
-        });
+        projectTx.patch(activeProjectDoc._id, (patch) =>
+          patch.set({
+            coverImage: {
+              _type: "image",
+              asset: { _type: "reference", _ref: coverPlan.existingAssetId! },
+              alt: coverPlan.manifest.alt,
+              ...(coverPlan.manifest.caption ? { caption: coverPlan.manifest.caption } : {}),
+              aspectRatio: coverPlan.manifest.aspectRatio ?? "4/3",
+            },
+          }),
+        );
         didMutateProject = true;
       }
 
       if (showcasePlans.length > 0) {
-        projectPatch = projectPatch.setIfMissing({ showcaseImages: [] });
-        for (const plan of showcasePlans) {
-          if (!plan.existingAssetId) continue;
-          const itemKey = makeDeterministicKey(`${slug}:showcase:${plan.sha1}`);
-          projectPatch = projectPatch.append("showcaseImages", [
-            {
-              _key: itemKey,
-              _type: "showcaseImage",
-              image: {
-                _type: "image",
-                asset: { _type: "reference", _ref: plan.existingAssetId },
-              },
-              alt: plan.manifest.alt,
-              ...(plan.manifest.caption ? { caption: plan.manifest.caption } : {}),
-              ...(plan.manifest.screenCategory
-                ? { screenCategory: plan.manifest.screenCategory }
-                : {}),
-              aspectRatio: plan.manifest.aspectRatio ?? "phone",
-              fitMode: plan.manifest.fitMode ?? "contain",
-              displayOrder: plan.manifest.displayOrder ?? 0,
+        const showcaseItems = showcasePlans
+          .filter((plan) => Boolean(plan.existingAssetId))
+          .map((plan) => ({
+            _key: makeDeterministicKey(`${slug}:showcase:${plan.sha1}`),
+            _type: "showcaseImage",
+            image: {
+              _type: "image",
+              asset: { _type: "reference", _ref: plan.existingAssetId! },
             },
-          ]);
+            alt: plan.manifest.alt,
+            ...(plan.manifest.caption ? { caption: plan.manifest.caption } : {}),
+            ...(plan.manifest.screenCategory
+              ? { screenCategory: plan.manifest.screenCategory }
+              : {}),
+            aspectRatio: plan.manifest.aspectRatio ?? "phone",
+            fitMode: plan.manifest.fitMode ?? "contain",
+            displayOrder: plan.manifest.displayOrder ?? 0,
+          }));
+
+        if (showcaseItems.length > 0) {
+          projectTx.patch(activeProjectDoc._id, (patch) =>
+            patch.setIfMissing({ showcaseImages: [] }).append("showcaseImages", showcaseItems),
+          );
+          didMutateProject = true;
         }
-        didMutateProject = true;
       }
 
       if (dsPlans.length > 0) {
-        projectPatch = projectPatch.setIfMissing({ designSystemImages: [] });
-        for (const plan of dsPlans) {
-          if (!plan.existingAssetId) continue;
-          const itemKey = makeDeterministicKey(`${slug}:design-system:${plan.sha1}`);
-          projectPatch = projectPatch.append("designSystemImages", [
-            {
-              _key: itemKey,
-              _type: "showcaseImage",
-              image: {
-                _type: "image",
-                asset: { _type: "reference", _ref: plan.existingAssetId },
-              },
-              alt: plan.manifest.alt,
-              ...(plan.manifest.caption ? { caption: plan.manifest.caption } : {}),
-              screenCategory: plan.manifest.screenCategory ?? "system",
-              aspectRatio: plan.manifest.aspectRatio ?? "auto",
-              fitMode: plan.manifest.fitMode ?? "contain",
-              displayOrder: plan.manifest.displayOrder ?? 0,
+        const dsItems = dsPlans
+          .filter((plan) => Boolean(plan.existingAssetId))
+          .map((plan) => ({
+            _key: makeDeterministicKey(`${slug}:design-system:${plan.sha1}`),
+            _type: "showcaseImage",
+            image: {
+              _type: "image",
+              asset: { _type: "reference", _ref: plan.existingAssetId! },
             },
-          ]);
+            alt: plan.manifest.alt,
+            ...(plan.manifest.caption ? { caption: plan.manifest.caption } : {}),
+            screenCategory: plan.manifest.screenCategory ?? "system",
+            aspectRatio: plan.manifest.aspectRatio ?? "auto",
+            fitMode: plan.manifest.fitMode ?? "contain",
+            displayOrder: plan.manifest.displayOrder ?? 0,
+          }));
+
+        if (dsItems.length > 0) {
+          projectTx.patch(activeProjectDoc._id, (patch) =>
+            patch
+              .setIfMissing({ designSystemImages: [] })
+              .append("designSystemImages", dsItems),
+          );
+          didMutateProject = true;
         }
-        didMutateProject = true;
       }
 
       if (didMutateProject) {
-        await projectPatch.commit({ autoGenerateArrayKeys: false });
+        await projectTx.commit({ autoGenerateArrayKeys: false });
         console.log(`  Patched ${activeProjectDoc._id} (preserved all text, Figma URL, and metadata).`);
       } else {
         console.log(`  No new patches needed for ${activeProjectDoc._id}.`);
       }
     }
 
-    // Targeted non-destructive patches for Case Study sections
+    // Targeted non-destructive patches for Case Study sections (one patch per section in a transaction)
     if (activeCaseStudyDoc) {
       const csPlans = projectPlans.filter(
         (p) => p.manifest.role === "case-study" && p.status !== "already-attached",
       );
       if (csPlans.length > 0) {
-        let csPatch = client.patch(activeCaseStudyDoc._id);
+        const csTx = client.transaction();
         let didMutateCs = false;
 
+        // Group items by section key so each array gets a single atomic .append()
+        const groupedBySection = new Map<string, Record<string, unknown>[]>();
         for (const plan of csPlans) {
           if (!plan.existingAssetId) continue;
           const section = activeCaseStudyDoc.sections?.find(
             (sec) => sec.anchorId === plan.manifest.section || sec.sectionType === plan.manifest.section,
           );
           if (!section) continue;
-          const itemKey = makeDeterministicKey(`${slug}:cs:${section._key}:${plan.sha1}`);
-          csPatch = csPatch
-            .setIfMissing({ [`sections[_key=="${section._key}"].images`]: [] })
-            .append(`sections[_key=="${section._key}"].images`, [
-              {
-                _key: itemKey,
-                _type: "showcaseImage",
-                image: {
-                  _type: "image",
-                  asset: { _type: "reference", _ref: plan.existingAssetId },
-                },
-                alt: plan.manifest.alt,
-                ...(plan.manifest.caption ? { caption: plan.manifest.caption } : {}),
-                screenCategory: plan.manifest.screenCategory ?? "diagram",
-                aspectRatio: plan.manifest.aspectRatio ?? "auto",
-                fitMode: plan.manifest.fitMode ?? "contain",
-                displayOrder: plan.manifest.displayOrder ?? 0,
-              },
-            ]);
+          const bucket = groupedBySection.get(section._key) ?? [];
+          bucket.push({
+            _key: makeDeterministicKey(`${slug}:cs:${section._key}:${plan.sha1}`),
+            _type: "showcaseImage",
+            image: {
+              _type: "image",
+              asset: { _type: "reference", _ref: plan.existingAssetId },
+            },
+            alt: plan.manifest.alt,
+            ...(plan.manifest.caption ? { caption: plan.manifest.caption } : {}),
+            screenCategory: plan.manifest.screenCategory ?? "diagram",
+            aspectRatio: plan.manifest.aspectRatio ?? "auto",
+            fitMode: plan.manifest.fitMode ?? "contain",
+            displayOrder: plan.manifest.displayOrder ?? 0,
+          });
+          groupedBySection.set(section._key, bucket);
+        }
+
+        for (const [sectionKey, items] of groupedBySection) {
+          csTx.patch(activeCaseStudyDoc._id, (patch) =>
+            patch
+              .setIfMissing({ [`sections[_key=="${sectionKey}"].images`]: [] })
+              .append(`sections[_key=="${sectionKey}"].images`, items),
+          );
           didMutateCs = true;
         }
 
         if (didMutateCs) {
-          await csPatch.commit({ autoGenerateArrayKeys: false });
+          await csTx.commit({ autoGenerateArrayKeys: false });
           console.log(`  Patched ${activeCaseStudyDoc._id} (preserved all narrative text).`);
         }
       }
