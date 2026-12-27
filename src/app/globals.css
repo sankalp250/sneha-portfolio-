@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens — Warm Editorial Portfolio System
+ *
+ * Palette lock:
+ * - Warm Editorial Paper (#f3f2ee) / Elevated Paper (#e9e7e1)
+ * - Deep Charcoal Ink (#111113) / Obsidian Manifesto Band (#0b0b0c)
+ * - Single Accent: Signal Vermilion (#e84824)
+ *   - On light surfaces (small text): #c23617 (~5.1:1 WCAG AA contrast)
+ *   - On dark surfaces (small text): #ff6a47 (~6.8:1 WCAG AA contrast)
+ *
+ * Shape lock:
+ * - Structural frames, media slots & containers: sharp 2px radius (--radius-frame)
+ * - Interactive CTAs & tags: full pill (--radius-pill)
+ */
+
+@theme inline {
+  /* Fonts bound from next/font/google in src/app/layout.tsx */
+  --font-display: var(--font-bricolage), "Bricolage Grotesque", system-ui, sans-serif;
+  --font-sans: var(--font-geist), "Geist", system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), "Geist Mono", ui-monospace, monospace;
+
+  /* Core Neutral Palette */
+  --color-ink: #111113;
+  --color-ink-band: #0b0b0c;
+  --color-ink-elevated: #141416;
+  --color-ink-border: #26262a;
+  --color-ink-muted: #a6a6ac;
+
+  --color-paper: #f3f2ee;
+  --color-paper-elevated: #e8e6e0;
+  --color-paper-border: #d5d2ca;
+  --color-paper-muted: #4f4f55;
+
+  /* Single Locked Accent */
+  --color-accent: #e84824;
+  --color-accent-on-light: #c23617;
+  --color-accent-on-dark: #ff6a47;
+
+  /* Radius Scale */
+  --radius-frame: 2px;
+  --radius-pill: 9999px;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  overflow-x: clip;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+::selection {
+  background-color: var(--color-accent);
+  color: var(--color-ink);
+}
+
+/* High-visibility keyboard focus rings */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* Skip link for keyboard accessibility */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  transform: translateY(-160%);
+  border-radius: 9999px;
+  background-color: var(--color-accent);
+  color: var(--color-ink);
+  padding: 0.625rem 1.125rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: transform 150ms ease;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}

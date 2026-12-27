@@ -1,0 +1,86 @@
+{
+  "projectSlug": "taskly",
+  "projectDocumentId": "project-taskly",
+  "caseStudyDocumentId": "caseStudy-taskly",
+  "assets": [
+    {
+      "file": "cover/mockup-TASKLY.png",
+      "role": "cover",
+      "alt": "Taskly mobile app showcase featuring Task Details, Dashboard, and Add Task screens",
+      "caption": "Taskly — Plan better. Do more.",
+      "aspectRatio": "4/3",
+      "fitMode": "cover",
+      "displayOrder": 0
+    },
+    {
+      "file": "showcase/Dashboard-TASKLY.png",
+      "role": "showcase",
+      "screenCategory": "core",
+      "alt": "Taskly Dashboard screen showing daily task progress ring, filter pills, and priority task cards",
+      "caption": "Dashboard — Today's progress overview and prioritized task list",
+      "aspectRatio": "phone",
+      "fitMode": "contain",
+      "displayOrder": 1
+    },
+    {
+      "file": "showcase/Task details-TASKLY.png",
+      "role": "showcase",
+      "screenCategory": "detail",
+      "alt": "Taskly Task Details screen showing task ID, weekly day selector, due time, and sub-task checklist",
+      "caption": "Task Details — Sub-task progress, schedule strip, and completion toggle",
+      "aspectRatio": "phone",
+      "fitMode": "contain",
+      "displayOrder": 2
+    },
+    {
+      "file": "showcase/Add task-TASKLY.png",
+      "role": "showcase",
+      "screenCategory": "flow",
+      "alt": "Taskly Add Task screen with title, description, due date and time, priority pills, project selector, and tags",
+      "caption": "Add Task — Structured task creation with priority and tag assignment",
+      "aspectRatio": "phone",
+      "fitMode": "contain",
+      "displayOrder": 3
+    },
+    {
+      "file": "showcase/Calendar-TASKLY.png",
+      "role": "showcase",
+      "screenCategory": "core",
+      "alt": "Taskly Calendar screen with Day, Week, Month, Year tabs, dark monthly grid, and upcoming tasks",
+      "caption": "Calendar — Monthly schedule view with upcoming task timeline",
+      "aspectRatio": "phone",
+      "fitMode": "contain",
+      "displayOrder": 4
+    },
+    {
+      "file": "showcase/Account-TASKLY.png",
+      "role": "showcase",
+      "screenCategory": "other",
+      "alt": "Taskly Account screen displaying task completion stats, focus time, streak, daily goal card, and settings rows",
+      "caption": "Account — Personal progress summary, goal card, and settings",
+      "aspectRatio": "phone",
+      "fitMode": "contain",
+      "displayOrder": 5
+    },
+    {
+      "file": "design-system/Design system- TASKLY.png",
+      "role": "design-system",
+      "screenCategory": "system",
+      "alt": "Taskly design system sheet showing color palette, Urbanist and Manrope typography, status chips, priority pills, input states, and buttons",
+      "caption": "Design System — Palette, typography scale, status chips, priority pills, and input states",
+      "aspectRatio": "auto",
+      "fitMode": "contain",
+      "displayOrder": 1
+    },
+    {
+      "file": "design-system/Components- TASKLY.png",
+      "role": "design-system",
+      "screenCategory": "system",
+      "alt": "Taskly component library sheet showing email, password, and task input variants, bottom navigation bar states, toggles, and theme icons",
+      "caption": "Components — Input states, curved bottom navigation variants, switches, and icon controls",
+      "aspectRatio": "auto",
+      "fitMode": "contain",
+      "displayOrder": 2
+    }
+  ]
+}
