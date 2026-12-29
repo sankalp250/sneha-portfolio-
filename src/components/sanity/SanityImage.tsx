@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { SanityCdnImage } from "@/components/sanity/SanityCdnImage";
 import { getSanityImageUrl } from "@/sanity/lib/image";
 import type { SanityImageAssetRef, SanityImageField } from "@/sanity/types";
 
@@ -9,7 +9,10 @@ type SanityImageProps = {
   aspectRatio?: "auto" | "16/10" | "16/9" | "4/3" | "3/4" | "phone" | "1/1";
   fitMode?: "cover" | "contain";
   tone?: "light" | "dark";
+  /** Preloads the LCP image and sets fetchPriority="high". */
   priority?: boolean;
+  /** Disables lazy loading without inserting a head preload link. */
+  eager?: boolean;
   sizes?: string;
   fallbackLabel?: string;
   fallbackEyebrow?: string;
@@ -37,7 +40,8 @@ function getAssetLqip(image: SanityImageField | null | undefined) {
 }
 
 /**
- * Responsive Sanity CDN image component backed by Next.js <Image>.
+ * Responsive Sanity CDN image component backed by Next.js <Image> with a direct
+ * Sanity CDN loader (zero `/_next/image` server re-encoding).
  * Supports hotspot/crop, auto format negotiation, LQIP blur placeholders,
  * and `contain` fit mode so tall mobile UI screenshots never lose UI content.
  */
@@ -49,6 +53,7 @@ export function SanityImage({
   fitMode = "cover",
   tone = "light",
   priority = false,
+  eager = false,
   sizes = "(max-width: 768px) 100vw, (max-width: 1280px) 75vw, 1200px",
   fallbackLabel,
   fallbackEyebrow,
@@ -59,8 +64,11 @@ export function SanityImage({
   const dimensions = getAssetDimensions(image);
   const resolvedRatio = aspectRatio || image?.aspectRatio || "16/10";
   const isAuto = resolvedRatio === "auto" || (fitMode === "contain" && !aspectRatio);
-  const imageUrl = getSanityImageUrl(image, { width: 1800, quality: 84 });
+  const imageUrl = getSanityImageUrl(image);
   const lqip = getAssetLqip(image);
+  const loadingProp = priority ? undefined : eager ? "eager" : "lazy";
+  const fetchPriorityProp = priority ? "high" : undefined;
+  const decodingProp = priority ? "sync" : "async";
 
   if (!imageUrl) {
     const fallbackAspect =
@@ -118,12 +126,15 @@ export function SanityImage({
     return (
       <figure className={className}>
         <div className={`overflow-hidden rounded-[var(--radius-frame)] border ${frameBorder}`}>
-          <Image
+          <SanityCdnImage
             src={imageUrl}
             alt={alt}
             width={dimensions.width}
             height={dimensions.height}
-            priority={priority}
+            preload={priority}
+            loading={loadingProp}
+            fetchPriority={fetchPriorityProp}
+            decoding={decodingProp}
             sizes={sizes}
             placeholder={lqip ? "blur" : "empty"}
             blurDataURL={lqip}
@@ -161,11 +172,14 @@ export function SanityImage({
           fitMode === "contain" ? "p-3 md:p-4" : ""
         }`}
       >
-        <Image
+        <SanityCdnImage
           src={imageUrl}
           alt={alt}
           fill
-          priority={priority}
+          preload={priority}
+          loading={loadingProp}
+          fetchPriority={fetchPriorityProp}
+          decoding={decodingProp}
           sizes={sizes}
           placeholder={lqip ? "blur" : "empty"}
           blurDataURL={lqip}

@@ -89,10 +89,11 @@ export function SelectedProjectsSection({ projects }: SelectedProjectsSectionPro
                             aspectRatio={project.coverImage?.aspectRatio ?? "16/10"}
                             fitMode="cover"
                             tone={coverTone}
+                            eager={idx < 2}
                             fallbackLabel={project.title}
                             fallbackEyebrow={project.category}
                             fallbackNote="Upload a cover image in Sanity Studio"
-                            sizes="(max-width: 1024px) 100vw, 65vw"
+                            sizes="(max-width: 1024px) 100vw, (max-width: 1400px) 62vw, 880px"
                           />
                         </div>
                       </ProjectCardHover>

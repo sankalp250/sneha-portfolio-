@@ -53,6 +53,10 @@ export default function RootLayout({
       lang="en"
       className={`${bricolage.variable} ${geist.variable} ${geistMono.variable}`}
     >
+      <head>
+        <link rel="dns-prefetch" href="https://cdn.sanity.io" />
+        <link rel="preconnect" href="https://cdn.sanity.io" />
+      </head>
       <body className="flex min-h-[100dvh] flex-col">
         <SiteChrome
           header={<SiteHeader />}

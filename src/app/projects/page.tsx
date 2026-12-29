@@ -64,10 +64,12 @@ export default async function ProjectsIndexPage() {
                           aspectRatio={project.coverImage?.aspectRatio ?? "16/10"}
                           fitMode="cover"
                           tone={project.accentTone ?? "light"}
+                          priority={idx === 0}
+                          eager={idx === 1}
                           fallbackLabel={project.title}
                           fallbackEyebrow={project.category}
                           fallbackNote="Upload a cover image in Sanity Studio"
-                          sizes="(max-width: 1024px) 100vw, 58vw"
+                          sizes="(max-width: 1024px) 100vw, (max-width: 1400px) 56vw, 780px"
                         />
                       </div>
                     </ProjectCardHover>
