@@ -1,0 +1,238 @@
+{
+  "projectSlug": "auren",
+  "projectDocumentId": "project-auren",
+  "caseStudyDocumentId": "caseStudy-auren",
+  "assets": [
+    {
+      "file": "cover/AUREN-mockup.png",
+      "role": "cover",
+      "alt": "Auren mobile app mockup featuring the brand splash screen, Home feed, and Style Me personalized styling view",
+      "caption": "Auren — Style that defines you.",
+      "aspectRatio": "4/3",
+      "fitMode": "cover",
+      "displayOrder": 0
+    },
+    {
+      "file": "showcase/sign up-AUREN.png",
+      "role": "showcase",
+      "screenCategory": "onboarding",
+      "alt": "Auren sign up and onboarding screen",
+      "caption": "Onboarding & Sign Up",
+      "aspectRatio": "phone",
+      "fitMode": "contain",
+      "displayOrder": 1
+    },
+    {
+      "file": "showcase/AUREN HOME CBOT.png",
+      "role": "showcase",
+      "screenCategory": "core",
+      "alt": "Auren Home discovery screen with personalized greeting, categories, banners, and trend feed",
+      "caption": "Home — Editorial discovery and personalized storefront",
+      "aspectRatio": "phone",
+      "fitMode": "contain",
+      "displayOrder": 2
+    },
+    {
+      "file": "showcase/Categories-AUREN.png",
+      "role": "showcase",
+      "screenCategory": "discovery",
+      "alt": "Auren Categories browsing screen with organized fashion departments",
+      "caption": "Categories — Structured fashion browsing",
+      "aspectRatio": "phone",
+      "fitMode": "contain",
+      "displayOrder": 3
+    },
+    {
+      "file": "showcase/style me CBOT.png",
+      "role": "showcase",
+      "screenCategory": "flow",
+      "alt": "Auren Style Me personalized styling screen with body type, skin tone, body analysis, and best colors",
+      "caption": "Style Me — Personalized recommendations based on body type and skin tone",
+      "aspectRatio": "phone",
+      "fitMode": "contain",
+      "displayOrder": 4
+    },
+    {
+      "file": "showcase/product CBOT.png",
+      "role": "showcase",
+      "screenCategory": "detail",
+      "alt": "Auren Product Detail screen displaying garment photo, price, color, size selector, and bag actions",
+      "caption": "Product Detail — Focused garment view and size selection",
+      "aspectRatio": "phone",
+      "fitMode": "contain",
+      "displayOrder": 5
+    },
+    {
+      "file": "design-system/Design system-AUREN.png",
+      "role": "design-system",
+      "screenCategory": "system",
+      "alt": "Auren design system sheet showing color palette, Cormorant Garamond and Plus Jakarta Sans typography, buttons, and logo mark",
+      "caption": "Design System — Palette, editorial typography, navigation icons, and brand mark",
+      "aspectRatio": "auto",
+      "fitMode": "contain",
+      "displayOrder": 1
+    },
+    {
+      "file": "design-system/Components-AUREN.png",
+      "role": "design-system",
+      "screenCategory": "system",
+      "alt": "Auren component sheet displaying text input, phone number, password states, and visibility toggle icons",
+      "caption": "Components — Form input states and password visibility controls",
+      "aspectRatio": "auto",
+      "fitMode": "contain",
+      "displayOrder": 2
+    },
+    {
+      "file": "case-study/cover.png",
+      "role": "case-study-hero",
+      "alt": "Auren UX case study cover slide introducing personalized fashion discovery and AI styling",
+      "caption": "Auren — UX/UI Case Study",
+      "aspectRatio": "auto",
+      "fitMode": "contain",
+      "displayOrder": 0
+    },
+    {
+      "file": "case-study/problem & opportunity.png",
+      "role": "case-study",
+      "section": "problem",
+      "screenCategory": "diagram",
+      "alt": "Auren case study slide 02 covering problem framing, target users, and 24-response questionnaire snapshot",
+      "caption": "02 · The Problem & Opportunity",
+      "aspectRatio": "auto",
+      "fitMode": "contain",
+      "displayOrder": 1
+    },
+    {
+      "file": "case-study/define.png",
+      "role": "case-study",
+      "section": "problem",
+      "screenCategory": "diagram",
+      "alt": "Auren case study slide 06 showing How Might We statement, user needs, and design opportunities",
+      "caption": "06 · Define — User needs and design opportunities",
+      "aspectRatio": "auto",
+      "fitMode": "contain",
+      "displayOrder": 2
+    },
+    {
+      "file": "case-study/research.png",
+      "role": "case-study",
+      "section": "research",
+      "screenCategory": "diagram",
+      "alt": "Auren case study slide 03 showing the research questionnaire and feature interest chart from 24 responses",
+      "caption": "03 · Research — Questionnaire and feature demand",
+      "aspectRatio": "auto",
+      "fitMode": "contain",
+      "displayOrder": 1
+    },
+    {
+      "file": "case-study/learnt.png",
+      "role": "case-study",
+      "section": "research",
+      "screenCategory": "diagram",
+      "alt": "Auren case study slide 04 summarizing three research insights from the 24-response questionnaire",
+      "caption": "04 · Research insights (24 responses)",
+      "aspectRatio": "auto",
+      "fitMode": "contain",
+      "displayOrder": 2
+    },
+    {
+      "file": "case-study/competitive analysis.png",
+      "role": "case-study",
+      "section": "competitive-analysis",
+      "screenCategory": "diagram",
+      "alt": "Auren case study slide 05 comparing Auren against Myntra, Savana, and H&M",
+      "caption": "05 · Competitive Analysis — Myntra, Savana & H&M",
+      "aspectRatio": "auto",
+      "fitMode": "contain",
+      "displayOrder": 1
+    },
+    {
+      "file": "case-study/persona.png",
+      "role": "case-study",
+      "section": "personas",
+      "screenCategory": "diagram",
+      "alt": "Auren case study slide 07 presenting a composite research-informed persona based on 24 responses",
+      "caption": "07 · User Persona (composite from 24 responses)",
+      "aspectRatio": "auto",
+      "fitMode": "contain",
+      "displayOrder": 1
+    },
+    {
+      "file": "case-study/ideation.png",
+      "role": "case-study",
+      "section": "ideation",
+      "screenCategory": "diagram",
+      "alt": "Auren case study slide 08 showing ideation brainstorming across personalization, AI styling, style discovery, and color preferences",
+      "caption": "08 · Ideation — From insights to ideas",
+      "aspectRatio": "auto",
+      "fitMode": "contain",
+      "displayOrder": 1
+    },
+    {
+      "file": "case-study/user flow.png",
+      "role": "case-study",
+      "section": "user-flows",
+      "screenCategory": "diagram",
+      "alt": "Auren case study slide 09 mapping system architecture and user paths across Style Me, shopping, checkout, and account",
+      "caption": "09 · User Flow & System Architecture",
+      "aspectRatio": "auto",
+      "fitMode": "contain",
+      "displayOrder": 1
+    },
+    {
+      "file": "case-study/low-fidelity wireframe.png",
+      "role": "case-study",
+      "section": "wireframes",
+      "screenCategory": "diagram",
+      "alt": "Auren case study slide 10 showing low-fidelity wireframes across onboarding, shopping, Style Me, and checkout",
+      "caption": "10 · Low-Fidelity Wireframes",
+      "aspectRatio": "auto",
+      "fitMode": "contain",
+      "displayOrder": 1
+    },
+    {
+      "file": "case-study/typography.png",
+      "role": "case-study",
+      "section": "design-decisions",
+      "screenCategory": "diagram",
+      "alt": "Auren case study slide 11 presenting Cormorant Garamond and Plus Jakarta Sans typography scale and color palette",
+      "caption": "11 · Design Direction — Typography & Colours",
+      "aspectRatio": "auto",
+      "fitMode": "contain",
+      "displayOrder": 1
+    },
+    {
+      "file": "case-study/high-fidelity wireframe.png",
+      "role": "case-study",
+      "section": "high-fidelity-designs",
+      "screenCategory": "diagram",
+      "alt": "Auren case study slide 12 presenting high-fidelity Home, Style Me, Product Detail, Bag, Payment, and Order Confirmed screens",
+      "caption": "12 · High-Fidelity Design Overview",
+      "aspectRatio": "auto",
+      "fitMode": "contain",
+      "displayOrder": 1
+    },
+    {
+      "file": "case-study/what i learnt.png",
+      "role": "case-study",
+      "section": "learnings",
+      "screenCategory": "diagram",
+      "alt": "Auren case study slide 13 reflecting on key lessons from research, personalization clarity, visual craft, and prototyping",
+      "caption": "13 · Reflection — What I learnt",
+      "aspectRatio": "auto",
+      "fitMode": "contain",
+      "displayOrder": 1
+    },
+    {
+      "file": "case-study/contact details.png",
+      "role": "case-study",
+      "section": "learnings",
+      "screenCategory": "diagram",
+      "alt": "Auren case study closing slide with contact links for Sneha Chakraborty",
+      "caption": "Closing — Thank you for exploring Auren",
+      "aspectRatio": "auto",
+      "fitMode": "contain",
+      "displayOrder": 2
+    }
+  ]
+}

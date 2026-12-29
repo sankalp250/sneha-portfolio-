@@ -22,7 +22,7 @@ import fsp from "node:fs/promises";
 import path from "node:path";
 import { createClient, type SanityClient } from "@sanity/client";
 
-type AssetRole = "cover" | "showcase" | "design-system" | "case-study";
+type AssetRole = "cover" | "showcase" | "design-system" | "case-study" | "case-study-hero";
 
 type ManifestAsset = {
   file: string;
@@ -298,6 +298,7 @@ type DocSnapshot = {
   title?: string;
   slug?: { current?: string };
   coverImage?: { asset?: { _ref?: string } };
+  heroImage?: { asset?: { _ref?: string } };
   showcaseImages?: { _key?: string; image?: { asset?: { _ref?: string } } }[];
   designSystemImages?: { _key?: string; image?: { asset?: { _ref?: string } } }[];
   sections?: {
@@ -557,6 +558,21 @@ async function main() {
           isAlreadyAttached = true;
           note = "Already present in designSystemImages[].";
         }
+      } else if (entry.role === "case-study-hero") {
+        targetDocId = activeCaseStudyDoc?._id ?? null;
+        targetFieldLabel = "heroImage";
+        if (!targetDocId) {
+          status = "error";
+          note = "Target caseStudy document not found.";
+          totalErrors += 1;
+        } else if (
+          existingAsset &&
+          activeCaseStudyDoc?.heroImage?.asset?._ref === existingAsset._id
+        ) {
+          status = "already-attached";
+          isAlreadyAttached = true;
+          note = "Already attached as caseStudy heroImage.";
+        }
       } else if (entry.role === "case-study") {
         targetDocId = activeCaseStudyDoc?._id ?? null;
         const matchedSection = activeCaseStudyDoc?.sections?.find(
@@ -733,14 +749,31 @@ async function main() {
       }
     }
 
-    // Targeted non-destructive patches for Case Study sections (one patch per section in a transaction)
+    // Targeted non-destructive patches for Case Study heroImage & sections (one patch per target in a transaction)
     if (activeCaseStudyDoc) {
+      const csHeroPlan = projectPlans.find(
+        (p) => p.manifest.role === "case-study-hero" && p.status !== "already-attached",
+      );
       const csPlans = projectPlans.filter(
         (p) => p.manifest.role === "case-study" && p.status !== "already-attached",
       );
-      if (csPlans.length > 0) {
+      if (csHeroPlan?.existingAssetId || csPlans.length > 0) {
         const csTx = client.transaction();
         let didMutateCs = false;
+
+        if (csHeroPlan?.existingAssetId) {
+          csTx.patch(activeCaseStudyDoc._id, (patch) =>
+            patch.set({
+              heroImage: {
+                _type: "image",
+                asset: { _type: "reference", _ref: csHeroPlan.existingAssetId! },
+                alt: csHeroPlan.manifest.alt,
+                ...(csHeroPlan.manifest.caption ? { caption: csHeroPlan.manifest.caption } : {}),
+              },
+            }),
+          );
+          didMutateCs = true;
+        }
 
         // Group items by section key so each array gets a single atomic .append()
         const groupedBySection = new Map<string, Record<string, unknown>[]>();

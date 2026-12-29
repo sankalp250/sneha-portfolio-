@@ -99,8 +99,8 @@ export default async function CaseStudyPage({ params }: PageProps) {
           image={study.heroImage}
           alt={study.heroImage?.alt ?? `${study.title} cover visual`}
           caption={study.heroImage?.caption}
-          aspectRatio="16/9"
-          fitMode="cover"
+          aspectRatio="auto"
+          fitMode="contain"
           tone="light"
           priority
           fallbackLabel={study.title}

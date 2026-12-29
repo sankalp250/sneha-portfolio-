@@ -19,7 +19,28 @@ export function ScreenGallery({
 }: ScreenGalleryProps) {
   if (!images || images.length === 0) return null;
 
-  if (layout === "gallery-phone") {
+  // Render a single wide/diagram image cleanly at full width instead of squishing into a multi-column track.
+  if (layout === "diagram" || layout === "stack" || (images.length === 1 && layout !== "gallery-phone")) {
+    return (
+      <div className="space-y-10">
+        {images.map((item, idx) => (
+          <ImageReveal key={item._key ?? `${item.alt}-${idx}`} delay={idx * 60}>
+            <SanityImage
+              image={item.image}
+              alt={item.alt}
+              caption={item.caption}
+              aspectRatio={layout === "diagram" ? "auto" : (item.aspectRatio ?? "auto")}
+              fitMode={layout === "diagram" ? "contain" : (item.fitMode ?? "contain")}
+              tone={tone}
+              sizes="(max-width: 1400px) 95vw, 1320px"
+            />
+          </ImageReveal>
+        ))}
+      </div>
+    );
+  }
+
+  if (layout === "gallery-phone" && images.length > 1) {
     return (
       <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
         {images.map((item, idx) => (
@@ -52,23 +73,20 @@ export function ScreenGallery({
     );
   }
 
-  if (layout === "diagram" || layout === "stack") {
+  if (layout === "gallery-phone" && images.length === 1) {
+    const item = images[0]!;
     return (
-      <div className="space-y-10">
-        {images.map((item, idx) => (
-          <ImageReveal key={item._key ?? `${item.alt}-${idx}`} delay={idx * 60}>
-            <SanityImage
-              image={item.image}
-              alt={item.alt}
-              caption={item.caption}
-              aspectRatio={layout === "diagram" ? "auto" : (item.aspectRatio ?? "auto")}
-              fitMode={layout === "diagram" ? "contain" : (item.fitMode ?? "contain")}
-              tone={tone}
-              sizes="(max-width: 1400px) 95vw, 1320px"
-            />
-          </ImageReveal>
-        ))}
-      </div>
+      <ImageReveal>
+        <SanityImage
+          image={item.image}
+          alt={item.alt}
+          caption={item.caption}
+          aspectRatio={item.aspectRatio ?? "auto"}
+          fitMode={item.fitMode ?? "contain"}
+          tone={tone}
+          sizes="(max-width: 1400px) 95vw, 1320px"
+        />
+      </ImageReveal>
     );
   }
 
