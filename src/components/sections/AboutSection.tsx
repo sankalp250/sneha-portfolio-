@@ -38,6 +38,13 @@ export function AboutSection() {
             >
               {about.statement}
             </p>
+
+            <p
+              data-stagger-line
+              className="max-w-[46ch] text-sm leading-relaxed text-[var(--color-ink-muted)] md:text-base"
+            >
+              {about.bio}
+            </p>
           </TextStaggerReveal>
 
           {/* Right column: philosophy, approach & 3 core principles */}

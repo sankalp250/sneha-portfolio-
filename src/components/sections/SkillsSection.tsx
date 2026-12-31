@@ -22,7 +22,7 @@ export function SkillsSection() {
             data-stagger-line
             className="mt-4 font-[family-name:var(--font-display)] text-4xl font-semibold tracking-tight leading-[1.05] md:text-6xl"
           >
-            Disciplines, methods, and daily tools.
+            Skills
           </h2>
         </TextStaggerReveal>
 

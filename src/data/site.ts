@@ -47,16 +47,17 @@ export const SITE_CONFIG = {
   },
   about: {
     name: "Sneha Chakraborty",
-    role: "UI/UX Designer",
+    role: "UI/UX Designer · BCA, UEM Jaipur",
     statement:
       "Designing digital products where thoughtful structure and quiet visual craft work together.",
+    bio: "I completed my Bachelor of Computer Applications (BCA) from the University of Engineering & Management (UEM), Jaipur. Studying computer applications gave me a strong foundation in how digital products are structured and built under the hood — from logical problem-solving to HTML, CSS, and JavaScript — while my curiosity for how people experience software drew me into UI/UX design. Today, I combine both perspectives to turn complex ideas into clear user flows, thoughtful wireframes, interactive prototypes, and clean, buildable interfaces.",
     philosophy: {
       heading: "Design philosophy",
       body: "Good interface design rarely asks for attention—it removes friction quietly, respects the person using it, and lets clear hierarchy guide every action.",
     },
     approach: {
       heading: "Working approach",
-      body: "I like to understand the problem first, map out simple user flows, explore layouts through wireframes, and refine reusable components and visual details inside Figma.",
+      body: "I like to understand the problem first, map out simple user flows, explore layouts through wireframes, and refine reusable components and visual details inside Figma before moving toward interactive prototypes.",
     },
     principles: [
       {
@@ -81,40 +82,42 @@ export const SITE_CONFIG = {
       id: "ux-process",
       category: "UX & Product Thinking",
       summary:
-        "Structuring ideas into clear journeys before moving into high-fidelity visual design.",
+        "Structuring ideas into clear journeys, flows, and reusable interface systems before visual polish.",
       items: [
-        "Information architecture",
-        "User flows",
         "Wireframing",
-        "Competitive analysis",
-        "Interaction design",
-      ],
-    },
-    {
-      id: "ui-systems",
-      category: "UI Craft & Systems",
-      summary:
-        "Composing balanced interfaces backed by consistent hierarchy and reusable building blocks.",
-      items: [
-        "Visual hierarchy",
-        "Typography & layout",
-        "Responsive design",
-        "Component libraries",
-        "Design tokens",
+        "Prototyping",
+        "User Flows",
+        "Information Architecture",
+        "Competitive Analysis",
+        "Design Systems",
       ],
     },
     {
       id: "tools",
       category: "Design & Prototyping Tools",
       summary:
-        "Tools used day to day to map flows, construct UI systems, and test interactive concepts.",
+        "Core tools used daily to sketch ideas, design high-fidelity interfaces, and build interactive prototypes.",
       items: [
         "Figma",
-        "FigJam",
+        "Framer",
         "Canva",
-        "Auto Layout",
-        "Interactive prototyping",
-        "Design handoff",
+        "Google Stitch",
+        "FigJam",
+        "Excalidraw",
+      ],
+    },
+    {
+      id: "frontend",
+      category: "Frontend Foundations",
+      summary:
+        "Practical web fundamentals grounded in my BCA studies that keep every design realistic and developer-friendly.",
+      items: [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Responsive Design",
+        "Component Structure",
+        "Design Handoff",
       ],
     },
   ] satisfies SkillGroup[],
@@ -129,6 +132,6 @@ export const SITE_CONFIG = {
 export const PRIMARY_NAV: NavItem[] = [
   { label: "Work", href: "/projects" },
   { label: "About", href: "/#about" },
-  { label: "Capabilities", href: "/#skills" },
+  { label: "Skills", href: "/#skills" },
   { label: "Contact", href: "/#contact" },
 ];
