@@ -81,6 +81,114 @@
       "aspectRatio": "auto",
       "fitMode": "contain",
       "displayOrder": 2
+    },
+    {
+      "file": "case-study/case study-cover-TASKLY.png",
+      "role": "case-study-hero",
+      "alt": "Taskly UI/UX case study cover slide featuring the mobile dashboard in hand and subtitle Plan better. Do more.",
+      "caption": "Taskly — Smart Task Management Mobile App Case Study",
+      "aspectRatio": "auto",
+      "fitMode": "contain",
+      "displayOrder": 0
+    },
+    {
+      "file": "case-study/project overview-TASKLY.png",
+      "role": "case-study",
+      "section": "problem",
+      "screenCategory": "diagram",
+      "alt": "Taskly project overview slide outlining target users, user needs, UX approach, and core UX goal",
+      "caption": "Project Overview — Target users, needs, UX approach, and core goal",
+      "aspectRatio": "auto",
+      "fitMode": "contain",
+      "displayOrder": 1
+    },
+    {
+      "file": "case-study/problem and solution-TASKLY.png",
+      "role": "case-study",
+      "section": "problem",
+      "screenCategory": "diagram",
+      "alt": "Taskly problem and solution slide pairing Dashboard, Add Task, Task Details, and Calendar screens with concise explanations",
+      "caption": "Problem & Solution — Too many tasks. Where do I start?",
+      "aspectRatio": "auto",
+      "fitMode": "contain",
+      "displayOrder": 2
+    },
+    {
+      "file": "case-study/User Research & Key Findings-TASKLY.png",
+      "role": "case-study",
+      "section": "research",
+      "screenCategory": "diagram",
+      "alt": "Taskly user research slide summarizing findings from 8 participants on task prioritization, overload, and subtask management",
+      "caption": "User Research & Key Findings — Insights from 8 participants",
+      "aspectRatio": "auto",
+      "fitMode": "contain",
+      "displayOrder": 1
+    },
+    {
+      "file": "case-study/User Flow-TASKLY.png",
+      "role": "case-study",
+      "section": "user-flows",
+      "screenCategory": "diagram",
+      "alt": "Taskly user flow diagram mapping login validation, loading, error, empty state, dashboard, add task, and task completion",
+      "caption": "User Flow — Mapping the end-to-end task journey and edge states",
+      "aspectRatio": "auto",
+      "fitMode": "contain",
+      "displayOrder": 1
+    },
+    {
+      "file": "case-study/Research Insights & Design Decisions-TASKLY.png",
+      "role": "case-study",
+      "section": "design-decisions",
+      "screenCategory": "diagram",
+      "alt": "Taskly research insights to design decisions slide linking user pain points to priority labels, subtasks, calendar, and progress tracking",
+      "caption": "From Insights to Design — Research-backed product decisions",
+      "aspectRatio": "auto",
+      "fitMode": "contain",
+      "displayOrder": 1
+    },
+    {
+      "file": "case-study/Visual Design & Interaction-TASKLY.png",
+      "role": "case-study",
+      "section": "high-fidelity-designs",
+      "screenCategory": "diagram",
+      "alt": "Taskly visual design and interaction slide detailing colour palette, Urbanist and Manrope typography, input states, toggles, and navigation bar states",
+      "caption": "Visual Design & Interaction — Palette, typography, and component states",
+      "aspectRatio": "auto",
+      "fitMode": "contain",
+      "displayOrder": 1
+    },
+    {
+      "file": "case-study/Additional UI States-TASKLY.png",
+      "role": "case-study",
+      "section": "high-fidelity-designs",
+      "screenCategory": "diagram",
+      "alt": "Taskly additional UI states slide presenting empty state, shimmering skeleton loading state, and error retry state screens",
+      "caption": "Additional UI States — Empty, Loading, and Error feedback",
+      "aspectRatio": "auto",
+      "fitMode": "contain",
+      "displayOrder": 2
+    },
+    {
+      "file": "case-study/what I Learnt-TASKLY.png",
+      "role": "case-study",
+      "section": "learnings",
+      "screenCategory": "diagram",
+      "alt": "Taskly reflection slide summarizing learnings on connecting research to decisions, UI consistency, and the full design process",
+      "caption": "What I Learnt — Process reflection and takeaways",
+      "aspectRatio": "auto",
+      "fitMode": "contain",
+      "displayOrder": 1
+    },
+    {
+      "file": "case-study/case study last- TASKLY.png",
+      "role": "case-study",
+      "section": "learnings",
+      "screenCategory": "other",
+      "alt": "Taskly closing slide reading Thank you for exploring Taskly with contact details",
+      "caption": "Closing — Thank you for exploring Taskly",
+      "aspectRatio": "auto",
+      "fitMode": "contain",
+      "displayOrder": 2
     }
   ]
 }
