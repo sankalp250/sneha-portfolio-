@@ -47,10 +47,10 @@ export const SITE_CONFIG = {
   },
   about: {
     name: "Sneha Chakraborty",
-    role: "UI/UX Designer · BCA, UEM Jaipur",
+    role: "UI/UX Designer",
     statement:
       "Designing digital products where thoughtful structure and quiet visual craft work together.",
-    bio: "I completed my Bachelor of Computer Applications (BCA) from the University of Engineering & Management (UEM), Jaipur. Studying computer applications gave me a strong foundation in how digital products are structured and built under the hood — from logical problem-solving to HTML, CSS, and JavaScript — while my curiosity for how people experience software drew me into UI/UX design. Today, I combine both perspectives to turn complex ideas into clear user flows, thoughtful wireframes, interactive prototypes, and clean, buildable interfaces.",
+    bio: "I'm a final-year BCA student turning my background in computer applications and frontend basics (HTML, CSS, JavaScript) into intuitive, user-focused digital interfaces. I care about clear flows, calm hierarchy, and details that actually feel good to use.",
     philosophy: {
       heading: "Design philosophy",
       body: "Good interface design rarely asks for attention—it removes friction quietly, respects the person using it, and lets clear hierarchy guide every action.",
