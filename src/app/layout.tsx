@@ -4,7 +4,6 @@ import { SiteChrome } from "@/components/layout/SiteChrome";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SITE_CONFIG } from "@/data/site";
-import { SanityLive } from "@/sanity/lib/live";
 import "./globals.css";
 
 const bricolage = Bricolage_Grotesque({
@@ -58,11 +57,7 @@ export default function RootLayout({
         <link rel="preconnect" href="https://cdn.sanity.io" />
       </head>
       <body className="flex min-h-[100dvh] flex-col">
-        <SiteChrome
-          header={<SiteHeader />}
-          footer={<SiteFooter />}
-          live={SanityLive ? <SanityLive /> : null}
-        >
+        <SiteChrome header={<SiteHeader />} footer={<SiteFooter />}>
           {children}
         </SiteChrome>
       </body>

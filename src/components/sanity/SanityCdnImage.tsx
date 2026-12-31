@@ -3,12 +3,14 @@
 import Image, { type ImageLoaderProps, type ImageProps } from "next/image";
 
 const SANITY_CDN_ORIGIN = "https://cdn.sanity.io";
+const MAX_DELIVERY_WIDTH = 1920;
 
 function sanityCdnLoader({ src, width, quality }: ImageLoaderProps): string {
   try {
     const url = new URL(src);
     if (url.origin === SANITY_CDN_ORIGIN) {
-      url.searchParams.set("w", String(width));
+      const clampedWidth = Math.min(width, MAX_DELIVERY_WIDTH);
+      url.searchParams.set("w", String(clampedWidth));
       url.searchParams.set("q", String(quality ?? 78));
       url.searchParams.set("auto", "format");
       url.searchParams.set("fit", "max");
