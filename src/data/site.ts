@@ -5,20 +5,17 @@ export const SITE_CONFIG = {
   fullName: "Sneha Chakraborty",
   roleTitle: "UI/UX Designer",
   /**
-   * Set to Sneha's verified email string (e.g. "hello@domain.com") to automatically
-   * activate the functional mailto: CTA and copy-email control in the Contact section.
+   * Verified contact details sourced from Sneha's Auren & Taskly closing slides.
    */
-  email: null as string | null,
+  email: "sneha.2003chakraborty@gmail.com" as string | null,
   emailPendingLabel: "Email address coming soon",
   /**
    * Populate verified URLs only. Profiles with href: null are intentionally shown
    * as unlinked pending labels and never act as fake working links.
    */
   socialLinks: [
-    { label: "LinkedIn", href: null as string | null },
-    { label: "Dribbble", href: null as string | null },
-    { label: "Behance", href: null as string | null },
-    { label: "Figma Community", href: null as string | null },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/sneha-chakraborty-465084322" as string | null },
+    { label: "Behance", href: "https://www.behance.net/sneha_2003" as string | null },
   ],
   portrait: {
     id: "sneha-portrait",
@@ -122,9 +119,9 @@ export const SITE_CONFIG = {
   ] satisfies SkillGroup[],
   contact: {
     heading: "Let's connect",
-    body: "Whether you'd like to discuss a design project, share feedback on Taskly or Auren, or talk about UI/UX craft, feel free to reach out once direct channels are live.",
+    body: "Whether you'd like to discuss a UI/UX project, share feedback on Auren or Taskly, or connect about design opportunities, I'd love to hear from you.",
     availabilityNote:
-      "Direct contact email and social links are managed from the site configuration and will activate as soon as verified details are added.",
+      "Reach out directly by email or connect on LinkedIn and Behance.",
   },
 };
 
