@@ -24,16 +24,16 @@ export function SiteHeader() {
   }, [mobileOpen]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[var(--color-paper-border)] bg-[var(--color-paper)]/92 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-white/10 bg-[#08080a]/82 backdrop-blur-md">
       <div className="mx-auto flex h-[72px] w-full max-w-[1400px] items-center justify-between gap-6 px-6 md:px-10 lg:px-12">
         {/* Designer wordmark */}
         <Link
           href="/"
-          className="inline-flex shrink-0 items-center gap-2.5 text-[var(--color-ink)] transition-opacity hover:opacity-75"
+          className="inline-flex shrink-0 items-center gap-2.5 text-[var(--color-paper)] transition-opacity hover:opacity-80"
         >
           <span
             aria-hidden="true"
-            className="inline-block h-2 w-2 rounded-full bg-[var(--color-accent)]"
+            className="inline-block h-2 w-2 rounded-full bg-[var(--color-accent)] shadow-[0_0_10px_rgba(232,72,36,0.7)]"
           />
           <span className="font-[family-name:var(--font-display)] text-lg font-semibold tracking-tight whitespace-nowrap">
             {SITE_CONFIG.designerName}
@@ -54,8 +54,8 @@ export function SiteHeader() {
                 aria-current={isProjectsActive ? "page" : undefined}
                 className={`group relative py-1 text-sm whitespace-nowrap transition-colors ${
                   isProjectsActive
-                    ? "font-medium text-[var(--color-ink)]"
-                    : "text-[var(--color-paper-muted)] hover:text-[var(--color-ink)]"
+                    ? "font-medium text-[var(--color-paper)]"
+                    : "text-[var(--color-ink-muted)] hover:text-[var(--color-paper)]"
                 }`}
               >
                 {item.label}
@@ -77,7 +77,7 @@ export function SiteHeader() {
           aria-expanded={mobileOpen}
           aria-controls="mobile-primary-nav"
           aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-[var(--radius-pill)] border border-black/20 text-[var(--color-ink)] transition-colors hover:border-black/50 md:hidden"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-[var(--radius-pill)] border border-white/25 text-[var(--color-paper)] transition-colors hover:border-white/60 md:hidden"
         >
           {mobileOpen ? <X size={18} weight="regular" /> : <List size={18} weight="regular" />}
         </button>
@@ -88,7 +88,7 @@ export function SiteHeader() {
         <nav
           id="mobile-primary-nav"
           aria-label="Mobile navigation"
-          className="border-t border-[var(--color-paper-border)] bg-[var(--color-paper)] px-6 py-6 md:hidden"
+          className="border-t border-white/10 bg-[#08080a] px-6 py-6 md:hidden"
         >
           <ul className="flex flex-col gap-4">
             {PRIMARY_NAV.map((item) => (
@@ -96,7 +96,7 @@ export function SiteHeader() {
                 <Link
                   href={item.href}
                   onClick={() => setOpenForPath(null)}
-                  className="block py-1 font-[family-name:var(--font-display)] text-2xl font-medium tracking-tight text-[var(--color-ink)] transition-colors hover:text-[var(--color-accent-on-light)]"
+                  className="block py-1 font-[family-name:var(--font-display)] text-2xl font-medium tracking-tight text-[var(--color-paper)] transition-colors hover:text-[var(--color-accent-on-dark)]"
                 >
                   {item.label}
                 </Link>

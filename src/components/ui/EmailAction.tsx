@@ -28,6 +28,8 @@ export function EmailAction({ email, pendingLabel }: EmailActionProps) {
     );
   }
 
+  const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}`;
+
   const handleCopy = async () => {
     try {
       await navigator.clipboard.writeText(email);
@@ -41,7 +43,9 @@ export function EmailAction({ email, pendingLabel }: EmailActionProps) {
   return (
     <div className="flex flex-wrap items-center gap-3">
       <a
-        href={`mailto:${email}`}
+        href={gmailComposeUrl}
+        target="_blank"
+        rel="noopener noreferrer"
         className="group inline-flex items-center gap-2 rounded-[var(--radius-pill)] bg-[var(--color-accent)] px-7 py-3.5 text-sm font-medium whitespace-nowrap text-[var(--color-ink)] transition-all duration-200 hover:-translate-y-px hover:bg-[#ff5f3b] active:translate-y-0 active:scale-[0.98]"
       >
         <EnvelopeSimple size={16} weight="regular" />

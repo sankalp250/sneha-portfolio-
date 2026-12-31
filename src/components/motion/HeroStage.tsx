@@ -10,9 +10,9 @@ type HeroStageProps = {
 };
 
 /**
- * Coordinates the warm editorial hero entrance using Anime.js v5 `createTimeline`.
- * Animates eyebrow, staggered 2-line display headline, copy/CTAs, portrait clip-path
- * reveal + scale settle (1.04 → 1), and the bottom metadata baseline.
+ * Coordinates the full-bleed low-key hero entrance using Anime.js v5 plus
+ * subtle GPU-only depth-of-field parallax on pointer move & scroll (no React
+ * re-renders per frame, complete cleanup on unmount, reduced-motion safe).
  */
 export function HeroStage({ children, className = "" }: HeroStageProps) {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -28,6 +28,40 @@ export function HeroStage({ children, className = "" }: HeroStageProps) {
       },
     });
 
+    let rafId: number | null = null;
+    let targetX = 0;
+    let targetY = 0;
+    let currentScroll = 0;
+
+    const flushParallax = () => {
+      rafId = null;
+      root.style.setProperty("--px", `${targetX.toFixed(2)}px`);
+      root.style.setProperty("--py", `${targetY.toFixed(2)}px`);
+      root.style.setProperty("--sy", `${currentScroll.toFixed(1)}px`);
+    };
+
+    const scheduleFlush = () => {
+      if (rafId !== null) return;
+      rafId = window.requestAnimationFrame(flushParallax);
+    };
+
+    const reduced = window.matchMedia(REDUCED_MOTION_QUERY).matches;
+
+    const onPointerMove = (e: PointerEvent) => {
+      if (reduced || e.pointerType !== "mouse") return;
+      const nx = e.clientX / window.innerWidth - 0.5;
+      const ny = e.clientY / window.innerHeight - 0.5;
+      targetX = nx * 28;
+      targetY = ny * 18;
+      scheduleFlush();
+    };
+
+    const onScroll = () => {
+      if (reduced) return;
+      currentScroll = Math.min(window.scrollY, window.innerHeight);
+      scheduleFlush();
+    };
+
     scope.add((self) => {
       if (self?.matches.reduceMotion) return;
 
@@ -40,45 +74,37 @@ export function HeroStage({ children, className = "" }: HeroStageProps) {
       timeline
         .add("[data-hero-eyebrow]", {
           opacity: [0, 1],
-          y: [12, 0],
-          duration: MOTION_DURATION.base - 80,
+          y: [14, 0],
+          duration: MOTION_DURATION.base - 60,
         })
         .add(
           "[data-hero-line]",
           {
             opacity: [0, 1],
-            y: ["106%", "0%"],
-            duration: MOTION_DURATION.slow,
-            delay: stagger(95),
+            y: ["112%", "0%"],
+            duration: MOTION_DURATION.slow + 60,
+            delay: stagger(105),
           },
           "-=460",
         )
         .add(
           "[data-hero-portrait]",
           {
-            clipPath: ["inset(8% 0% 0% 0%)", "inset(0% 0% 0% 0%)"],
-            opacity: [0.01, 1],
-            duration: MOTION_DURATION.slow + 120,
+            opacity: [0, 1],
+            scale: [1.06, 1],
+            duration: MOTION_DURATION.slow + 240,
           },
-          "-=760",
-        )
-        .add(
-          "[data-hero-portrait-inner]",
-          {
-            scale: [1.04, 1],
-            duration: MOTION_DURATION.slow + 220,
-          },
-          "-=980",
+          "-=820",
         )
         .add(
           "[data-hero-reveal]",
           {
             opacity: [0, 1],
-            y: [16, 0],
+            y: [18, 0],
             duration: MOTION_DURATION.base,
-            delay: stagger(80),
+            delay: stagger(90),
           },
-          "-=620",
+          "-=680",
         )
         .add(
           "[data-hero-baseline]",
@@ -91,13 +117,29 @@ export function HeroStage({ children, className = "" }: HeroStageProps) {
         );
     });
 
+    window.addEventListener("pointermove", onPointerMove, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
+
     return () => {
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+      window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("scroll", onScroll);
       scope.revert();
     };
   }, []);
 
   return (
-    <div ref={rootRef} className={className}>
+    <div
+      ref={rootRef}
+      className={className}
+      style={
+        {
+          "--px": "0px",
+          "--py": "0px",
+          "--sy": "0px",
+        } as React.CSSProperties
+      }
+    >
       {children}
     </div>
   );
