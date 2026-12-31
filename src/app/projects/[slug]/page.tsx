@@ -3,8 +3,13 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import { getPublishedProjectBySlug } from "@/sanity/lib/fetchers";
-import { SanityImage } from "@/components/sanity/SanityImage";
+import { InteractiveSanityImage } from "@/components/sanity/InteractiveSanityImage";
 import { ScreenGallery } from "@/components/sanity/ScreenGallery";
+import { DividerReveal } from "@/components/motion/DividerReveal";
+import { ImageReveal } from "@/components/motion/ImageReveal";
+import { PageTransition } from "@/components/motion/PageTransition";
+import { ScrollReveal } from "@/components/motion/ScrollReveal";
+import { TextStaggerReveal } from "@/components/motion/TextStaggerReveal";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { ExternalFigmaLink } from "@/components/ui/ExternalFigmaLink";
 
@@ -46,88 +51,116 @@ export default async function ProjectShowcasePage({ params }: PageProps) {
   );
 
   return (
-    <div className="bg-[var(--color-paper)] text-[var(--color-ink)]">
-      {/* Project Header */}
-      <section className="bg-[var(--color-ink-band)] text-[var(--color-paper)]">
-        <div className="mx-auto w-full max-w-[1400px] px-6 pt-12 pb-20 md:px-10 md:pt-16 md:pb-24 lg:px-12">
-          <Link
-            href="/projects"
-            className="inline-flex items-center gap-2 text-sm text-[var(--color-ink-muted)] transition-colors hover:text-[var(--color-paper)]"
-          >
-            <ArrowLeft size={16} weight="regular" />
-            All projects
-          </Link>
+    <PageTransition>
+      <div className="bg-[var(--color-paper)] text-[var(--color-ink)]">
+        {/* Project Header */}
+        <section className="bg-[var(--color-ink-band)] text-[var(--color-paper)]">
+          <div className="mx-auto w-full max-w-[1400px] px-6 pt-12 pb-20 md:px-10 md:pt-16 md:pb-24 lg:px-12">
+            <Link
+              href="/projects"
+              transitionTypes={["nav-back"]}
+              className="group inline-flex items-center gap-2 text-sm text-[var(--color-ink-muted)] transition-colors hover:text-[var(--color-paper)]"
+            >
+              <ArrowLeft
+                size={16}
+                weight="regular"
+                className="transition-transform duration-200 group-hover:-translate-x-1"
+              />
+              All projects
+            </Link>
 
-          <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">
-            <div className="space-y-5 lg:col-span-8">
-              <p className="font-mono text-xs tracking-[0.16em] text-[var(--color-accent-on-dark)] uppercase">
-                Project Showcase · {project.category}
-              </p>
-              <h1 className="font-[family-name:var(--font-display)] text-5xl font-semibold tracking-tight leading-[1.02] md:text-7xl">
-                {project.title}
-              </h1>
-              <p className="max-w-2xl text-base leading-relaxed text-[var(--color-ink-muted)] md:text-lg">
-                {project.fullDescription}
-              </p>
+            <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">
+              <TextStaggerReveal variant="mask" className="space-y-5 lg:col-span-8">
+                <p
+                  data-stagger-line
+                  className="font-mono text-xs tracking-[0.16em] text-[var(--color-accent-on-dark)] uppercase"
+                >
+                  Project Showcase · {project.category}
+                </p>
+                <h1
+                  data-stagger-line
+                  className="font-[family-name:var(--font-display)] text-5xl font-semibold tracking-tight leading-[1.02] md:text-7xl"
+                >
+                  {project.title}
+                </h1>
+                <p
+                  data-stagger-line
+                  className="max-w-2xl text-base leading-relaxed text-[var(--color-ink-muted)] md:text-lg"
+                >
+                  {project.fullDescription}
+                </p>
+              </TextStaggerReveal>
+
+              <ScrollReveal
+                delay={120}
+                distance={14}
+                className="flex flex-col gap-3 lg:col-span-4 lg:items-end"
+              >
+                {project.figmaDesignUrl ? (
+                  <ExternalFigmaLink
+                    href={project.figmaDesignUrl}
+                    label="View Figma Design"
+                    variant="primary-dark"
+                  />
+                ) : null}
+
+                {project.caseStudySlug ? (
+                  <ButtonLink
+                    href={`/case-studies/${project.caseStudySlug}`}
+                    variant="secondary-dark"
+                    transitionTypes={["nav-forward"]}
+                  >
+                    Read Case Study
+                    <ArrowUpRight size={16} weight="regular" />
+                  </ButtonLink>
+                ) : null}
+              </ScrollReveal>
             </div>
 
-            <div className="flex flex-col gap-3 lg:col-span-4 lg:items-end">
-              {project.figmaDesignUrl ? (
-                <ExternalFigmaLink
-                  href={project.figmaDesignUrl}
-                  label="View Figma Design"
-                  variant="primary-dark"
-                />
-              ) : null}
-
-              {project.caseStudySlug ? (
-                <ButtonLink href={`/case-studies/${project.caseStudySlug}`} variant="secondary-dark">
-                  Read Case Study
-                  <ArrowUpRight size={16} weight="regular" />
-                </ButtonLink>
-              ) : null}
+            <div className="mt-14">
+              <DividerReveal className="bg-white/15" />
+              <dl className="grid grid-cols-2 gap-6 pt-8 md:grid-cols-4">
+                <div>
+                  <dt className="font-mono text-xs text-[var(--color-ink-muted)]">Role</dt>
+                  <dd className="mt-1.5 text-sm">{project.roleLabel || "UI/UX Design"}</dd>
+                </div>
+                <div>
+                  <dt className="font-mono text-xs text-[var(--color-ink-muted)]">Platform</dt>
+                  <dd className="mt-1.5 text-sm">{project.platformLabel || "Digital Product"}</dd>
+                </div>
+                <div>
+                  <dt className="font-mono text-xs text-[var(--color-ink-muted)]">Type</dt>
+                  <dd className="mt-1.5 text-sm">{project.formatLabel || project.category}</dd>
+                </div>
+                <div>
+                  <dt className="font-mono text-xs text-[var(--color-ink-muted)]">Year</dt>
+                  <dd className="mt-1.5 text-sm text-[var(--color-accent-on-dark)]">
+                    {project.year || "Published"}
+                  </dd>
+                </div>
+              </dl>
             </div>
           </div>
+        </section>
 
-          <dl className="mt-14 grid grid-cols-2 gap-6 border-t border-white/15 pt-8 md:grid-cols-4">
-            <div>
-              <dt className="font-mono text-xs text-[var(--color-ink-muted)]">Role</dt>
-              <dd className="mt-1.5 text-sm">{project.roleLabel || "UI/UX Design"}</dd>
-            </div>
-            <div>
-              <dt className="font-mono text-xs text-[var(--color-ink-muted)]">Platform</dt>
-              <dd className="mt-1.5 text-sm">{project.platformLabel || "Digital Product"}</dd>
-            </div>
-            <div>
-              <dt className="font-mono text-xs text-[var(--color-ink-muted)]">Type</dt>
-              <dd className="mt-1.5 text-sm">{project.formatLabel || project.category}</dd>
-            </div>
-            <div>
-              <dt className="font-mono text-xs text-[var(--color-ink-muted)]">Year</dt>
-              <dd className="mt-1.5 text-sm text-[var(--color-accent-on-dark)]">
-                {project.year || "Published"}
-              </dd>
-            </div>
-          </dl>
-        </div>
-      </section>
-
-      {/* Hero Cover Visual */}
-      <section className="mx-auto w-full max-w-[1400px] px-6 py-16 md:px-10 md:py-24 lg:px-12">
-        <SanityImage
-          image={project.coverImage}
-          alt={project.coverImage?.alt ?? `${project.title} cover preview`}
-          caption={project.coverImage?.caption}
-          aspectRatio={project.coverImage?.aspectRatio ?? "16/10"}
-          fitMode="cover"
-          tone={project.accentTone ?? "light"}
-          priority
-          fallbackLabel={project.title}
-          fallbackEyebrow={project.category}
-          fallbackNote="Upload a cover visual in Sanity Studio"
-          sizes="(max-width: 1400px) 95vw, 1320px"
-        />
-      </section>
+        {/* Hero Cover Visual — click to zoom in Lightbox */}
+        <section className="mx-auto w-full max-w-[1400px] px-6 py-16 md:px-10 md:py-24 lg:px-12">
+          <ImageReveal>
+            <InteractiveSanityImage
+              image={project.coverImage}
+              alt={project.coverImage?.alt ?? `${project.title} cover preview`}
+              caption={project.coverImage?.caption}
+              aspectRatio={project.coverImage?.aspectRatio ?? "16/10"}
+              fitMode="cover"
+              tone={project.accentTone ?? "light"}
+              priority
+              fallbackLabel={project.title}
+              fallbackEyebrow={project.category}
+              fallbackNote="Upload a cover visual in Sanity Studio"
+              sizes="(max-width: 1400px) 95vw, 1320px"
+            />
+          </ImageReveal>
+        </section>
 
       {/* Showcase Highlights */}
       {hasHighlights ? (
@@ -251,13 +284,18 @@ export default async function ProjectShowcasePage({ params }: PageProps) {
                 Read the {project.title} case study
               </h2>
             </div>
-            <ButtonLink href={`/case-studies/${project.caseStudySlug}`} variant="primary-light">
+            <ButtonLink
+              href={`/case-studies/${project.caseStudySlug}`}
+              variant="primary-light"
+              transitionTypes={["nav-forward"]}
+            >
               Read Case Study
               <ArrowUpRight size={16} weight="regular" />
             </ButtonLink>
           </div>
         </section>
       ) : null}
-    </div>
+      </div>
+    </PageTransition>
   );
 }

@@ -7,16 +7,20 @@ import { MOTION_DURATION, MOTION_EASE, REDUCED_MOTION_QUERY } from "@/lib/motion
 type TextStaggerRevealProps = {
   children: ReactNode;
   delay?: number;
+  variant?: "up" | "mask";
   className?: string;
 };
 
 /**
  * Staggers child nodes marked with `[data-stagger-line]` when entering the viewport.
+ * - `variant="up"`: smooth upward settle.
+ * - `variant="mask"`: crisp vertical clip-path wipe + shorter lift for editorial headlines.
  * Keeps content fully readable on SSR and under prefers-reduced-motion.
  */
 export function TextStaggerReveal({
   children,
   delay = 0,
+  variant = "up",
   className = "",
 }: TextStaggerRevealProps) {
   const ref = useRef<HTMLDivElement>(null);
@@ -42,6 +46,7 @@ export function TextStaggerReveal({
         targets.forEach((node) => {
           node.style.opacity = "1";
           node.style.transform = "none";
+          node.style.clipPath = "none";
         });
         return;
       }
@@ -52,21 +57,38 @@ export function TextStaggerReveal({
       }
 
       targets.forEach((node) => {
-        node.style.opacity = "0";
-        node.style.transform = "translateY(20px)";
+        if (variant === "mask") {
+          node.style.clipPath = "inset(0% 0% 100% 0%)";
+          node.style.transform = "translateY(14px)";
+          node.style.opacity = "0";
+        } else {
+          node.style.opacity = "0";
+          node.style.transform = "translateY(20px)";
+        }
       });
 
       observer = new IntersectionObserver(
         (entries) => {
           if (!entries[0]?.isIntersecting) return;
 
-          animate(targets, {
-            opacity: [0, 1],
-            y: [20, 0],
-            duration: MOTION_DURATION.base + 80,
-            delay: stagger(75, { start: delay }),
-            ease: MOTION_EASE.out,
-          });
+          if (variant === "mask") {
+            animate(targets, {
+              clipPath: ["inset(0% 0% 100% 0%)", "inset(0% 0% 0% 0%)"],
+              opacity: [0, 1],
+              y: [14, 0],
+              duration: MOTION_DURATION.slow,
+              delay: stagger(85, { start: delay }),
+              ease: MOTION_EASE.out,
+            });
+          } else {
+            animate(targets, {
+              opacity: [0, 1],
+              y: [20, 0],
+              duration: MOTION_DURATION.base + 80,
+              delay: stagger(75, { start: delay }),
+              ease: MOTION_EASE.out,
+            });
+          }
 
           observer?.disconnect();
           observer = null;
@@ -81,7 +103,7 @@ export function TextStaggerReveal({
       observer?.disconnect();
       scope.revert();
     };
-  }, [delay]);
+  }, [delay, variant]);
 
   return (
     <div ref={ref} className={className}>

@@ -100,3 +100,163 @@ body {
 .skip-link:focus {
   transform: translateY(0);
 }
+
+/*
+ * Native React 19 / Next.js 16 View Transitions (GPU-only: transform + opacity).
+ * Zero blur filters, anchored header, fast < 420ms editorial pacing.
+ */
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 100;
+}
+
+::view-transition-old(site-header) {
+  display: none;
+}
+
+::view-transition-new(site-header) {
+  animation: none;
+}
+
+::view-transition-old(.vt-forward) {
+  --vt-shift: -36px;
+  animation:
+    160ms cubic-bezier(0.4, 0, 1, 1) both vt-fade-out,
+    340ms cubic-bezier(0.22, 1, 0.36, 1) both vt-slide-out;
+}
+
+::view-transition-new(.vt-forward) {
+  --vt-shift: 36px;
+  animation:
+    240ms cubic-bezier(0.22, 1, 0.36, 1) 90ms both vt-fade-in,
+    380ms cubic-bezier(0.22, 1, 0.36, 1) both vt-slide-in;
+}
+
+::view-transition-old(.vt-back) {
+  --vt-shift: 36px;
+  animation:
+    160ms cubic-bezier(0.4, 0, 1, 1) both vt-fade-out,
+    340ms cubic-bezier(0.22, 1, 0.36, 1) both vt-slide-out;
+}
+
+::view-transition-new(.vt-back) {
+  --vt-shift: -36px;
+  animation:
+    240ms cubic-bezier(0.22, 1, 0.36, 1) 90ms both vt-fade-in,
+    380ms cubic-bezier(0.22, 1, 0.36, 1) both vt-slide-in;
+}
+
+::view-transition-old(.vt-fade) {
+  animation: 150ms ease-out both vt-fade-out;
+}
+
+::view-transition-new(.vt-fade) {
+  animation: 230ms cubic-bezier(0.22, 1, 0.36, 1) 60ms both vt-fade-in;
+}
+
+@keyframes vt-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes vt-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes vt-slide-out {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(var(--vt-shift), 0, 0);
+  }
+}
+
+@keyframes vt-slide-in {
+  from {
+    transform: translate3d(var(--vt-shift), 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}
+
+/* Tactile Skills pill spring lift & accent border sweep */
+.skill-pill {
+  transition:
+    transform 260ms cubic-bezier(0.16, 1.24, 0.32, 1),
+    border-color 220ms ease,
+    background-color 220ms ease,
+    color 220ms ease;
+}
+
+.skill-pill:hover {
+  transform: translate3d(0, -2px, 0);
+  border-color: var(--color-accent);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skill-pill:hover {
+    transform: none;
+  }
+}
+
+/* Lightbox viewer open animation (pure transform + opacity) */
+@keyframes lightbox-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes lightbox-panel-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.lightbox-backdrop {
+  animation: lightbox-backdrop-in 200ms ease-out both;
+}
+
+.lightbox-panel {
+  animation: lightbox-panel-in 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lightbox-backdrop,
+  .lightbox-panel {
+    animation: none;
+  }
+}

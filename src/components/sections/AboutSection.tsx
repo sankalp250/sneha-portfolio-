@@ -1,4 +1,5 @@
 import { SITE_CONFIG } from "@/data/site";
+import { DividerReveal } from "@/components/motion/DividerReveal";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import { TextStaggerReveal } from "@/components/motion/TextStaggerReveal";
 
@@ -18,7 +19,7 @@ export function AboutSection() {
       <div className="mx-auto w-full max-w-[1400px] px-6 py-24 md:px-10 md:py-32 lg:px-12 lg:py-36">
         <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-12">
           {/* Left column: identity, statement & concise bio */}
-          <TextStaggerReveal className="space-y-6 lg:col-span-5">
+          <TextStaggerReveal variant="mask" className="space-y-6 lg:col-span-5">
             <div data-stagger-line className="space-y-2">
               <h2
                 id="about-heading"
@@ -48,34 +49,38 @@ export function AboutSection() {
 
           {/* Right column: philosophy, approach & 3 core principles */}
           <div className="space-y-14 lg:col-span-6 lg:col-start-7">
-            <ScrollReveal
-              distance={16}
-              className="grid grid-cols-1 gap-8 border-t border-[var(--color-paper-border)] pt-8 sm:grid-cols-2"
-            >
-              <div className="space-y-2.5">
-                <h3 className="font-[family-name:var(--font-display)] text-lg font-medium text-[var(--color-ink)]">
-                  {about.philosophy.heading}
-                </h3>
-                <p className="text-sm leading-relaxed text-[var(--color-paper-muted)]">
-                  {about.philosophy.body}
-                </p>
-              </div>
+            <div>
+              <DividerReveal className="bg-[var(--color-paper-border)]" />
+              <ScrollReveal
+                distance={16}
+                className="grid grid-cols-1 gap-8 pt-8 sm:grid-cols-2"
+              >
+                <div className="space-y-2.5">
+                  <h3 className="font-[family-name:var(--font-display)] text-lg font-medium text-[var(--color-ink)]">
+                    {about.philosophy.heading}
+                  </h3>
+                  <p className="text-sm leading-relaxed text-[var(--color-paper-muted)]">
+                    {about.philosophy.body}
+                  </p>
+                </div>
 
-              <div className="space-y-2.5">
-                <h3 className="font-[family-name:var(--font-display)] text-lg font-medium text-[var(--color-ink)]">
-                  {about.approach.heading}
-                </h3>
-                <p className="text-sm leading-relaxed text-[var(--color-paper-muted)]">
-                  {about.approach.body}
-                </p>
-              </div>
-            </ScrollReveal>
+                <div className="space-y-2.5">
+                  <h3 className="font-[family-name:var(--font-display)] text-lg font-medium text-[var(--color-ink)]">
+                    {about.approach.heading}
+                  </h3>
+                  <p className="text-sm leading-relaxed text-[var(--color-paper-muted)]">
+                    {about.approach.body}
+                  </p>
+                </div>
+              </ScrollReveal>
+            </div>
 
-            <ol className="divide-y divide-[var(--color-paper-border)] border-t border-b border-[var(--color-paper-border)]">
+            <ol>
+              <DividerReveal className="bg-[var(--color-paper-border)]" delay={60} />
               {about.principles.map((principle, index) => (
                 <li key={principle.index}>
                   <ScrollReveal
-                    delay={index * 70}
+                    delay={index * 80}
                     distance={14}
                     className="grid grid-cols-1 gap-2 py-6 sm:grid-cols-12 sm:items-baseline sm:gap-4"
                   >
@@ -91,6 +96,10 @@ export function AboutSection() {
                       </p>
                     </div>
                   </ScrollReveal>
+                  <DividerReveal
+                    className="bg-[var(--color-paper-border)]"
+                    delay={100 + index * 70}
+                  />
                 </li>
               ))}
             </ol>

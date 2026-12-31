@@ -60,10 +60,14 @@ export function ContactSection() {
                       href={social.href!}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex w-full items-center justify-between gap-2 text-[var(--color-paper)] transition-colors hover:text-[var(--color-accent-on-dark)]"
+                      className="group inline-flex w-full items-center justify-between gap-2 border-b border-white/10 py-2 text-[var(--color-paper)] transition-colors duration-200 hover:border-[var(--color-accent)] hover:text-[var(--color-accent-on-dark)]"
                     >
                       <span>{social.label}</span>
-                      <ArrowUpRight size={15} weight="regular" />
+                      <ArrowUpRight
+                        size={15}
+                        weight="regular"
+                        className="transition-transform duration-200 ease-out group-hover:translate-x-1 group-hover:-translate-y-1"
+                      />
                     </a>
                   </li>
                 ))}

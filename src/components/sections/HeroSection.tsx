@@ -60,7 +60,11 @@ export function HeroSection() {
             </p>
 
             <div data-hero-reveal className="mt-8 flex flex-wrap items-center gap-3.5">
-              <ButtonLink href={hero.primaryCta.href} variant="primary-light">
+              <ButtonLink
+                href={hero.primaryCta.href}
+                variant="primary-light"
+                transitionTypes={["nav-forward"]}
+              >
                 {hero.primaryCta.label}
                 <ArrowUpRight size={16} weight="regular" />
               </ButtonLink>

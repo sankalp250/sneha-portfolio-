@@ -1,10 +1,11 @@
 import { SITE_CONFIG } from "@/data/site";
+import { DividerReveal } from "@/components/motion/DividerReveal";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import { TextStaggerReveal } from "@/components/motion/TextStaggerReveal";
 
 /**
  * Editorial design perspective band directly below the hero.
- * Communicates Sneha's design point of view rather than describing website structure.
+ * Uses masked headline reveal + hairline scaleX divider draw for distinct cadence.
  */
 export function IntroSection() {
   const { intro } = SITE_CONFIG;
@@ -17,7 +18,7 @@ export function IntroSection() {
     >
       <div className="mx-auto w-full max-w-[1400px] px-6 py-20 md:px-10 md:py-28 lg:px-12 lg:py-32">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-end lg:gap-10">
-          <TextStaggerReveal className="space-y-6 lg:col-span-8">
+          <TextStaggerReveal variant="mask" className="space-y-6 lg:col-span-8">
             <h2
               id="intro-heading"
               data-stagger-line
@@ -33,20 +34,23 @@ export function IntroSection() {
             </p>
           </TextStaggerReveal>
 
-          <ScrollReveal
-            delay={120}
-            distance={14}
-            className="grid grid-cols-1 gap-5 border-t border-black/15 pt-6 sm:grid-cols-3 lg:col-span-4 lg:grid-cols-1 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8"
-          >
-            {intro.focusAreas.map((area) => (
-              <div key={area.label} className="space-y-1">
-                <p className="font-mono text-[11px] tracking-[0.12em] text-[var(--color-accent-on-light)] uppercase">
-                  {area.label}
-                </p>
-                <p className="text-sm font-medium text-[var(--color-ink)]">{area.value}</p>
-              </div>
-            ))}
-          </ScrollReveal>
+          <div className="lg:col-span-4 lg:border-l lg:border-black/15 lg:pl-8">
+            <DividerReveal className="mb-6 bg-black/15 lg:hidden" />
+            <ScrollReveal
+              delay={140}
+              distance={14}
+              className="grid grid-cols-1 gap-5 sm:grid-cols-3 lg:grid-cols-1"
+            >
+              {intro.focusAreas.map((area) => (
+                <div key={area.label} className="space-y-1">
+                  <p className="font-mono text-[11px] tracking-[0.12em] text-[var(--color-accent-on-light)] uppercase">
+                    {area.label}
+                  </p>
+                  <p className="text-sm font-medium text-[var(--color-ink)]">{area.value}</p>
+                </div>
+              ))}
+            </ScrollReveal>
+          </div>
         </div>
       </div>
     </section>

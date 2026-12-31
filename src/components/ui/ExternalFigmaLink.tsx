@@ -1,6 +1,11 @@
 import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
+import { MagneticAction } from "@/components/motion/MagneticAction";
 
-type ExternalFigmaLinkVariant = "primary-dark" | "secondary-dark" | "primary-light" | "secondary-light";
+type ExternalFigmaLinkVariant =
+  | "primary-dark"
+  | "secondary-dark"
+  | "primary-light"
+  | "secondary-light";
 
 const VARIANT_CLASSES: Record<ExternalFigmaLinkVariant, string> = {
   "primary-dark":
@@ -21,8 +26,8 @@ type ExternalFigmaLinkProps = {
 };
 
 /**
- * Refined external link targeting a verified Figma Design file.
- * Always opens in a new tab with noopener noreferrer and accessible keyboard focus styling.
+ * Refined external link targeting a verified Figma Design file with subtle
+ * magnetic pull and crisp diagonal arrow glide on hover.
  */
 export function ExternalFigmaLink({
   href,
@@ -30,7 +35,9 @@ export function ExternalFigmaLink({
   variant,
   className = "",
 }: ExternalFigmaLinkProps) {
-  return (
+  const isPrimary = variant === "primary-dark" || variant === "primary-light";
+
+  const anchor = (
     <a
       href={href}
       target="_blank"
@@ -46,4 +53,14 @@ export function ExternalFigmaLink({
       />
     </a>
   );
+
+  if (isPrimary) {
+    return (
+      <MagneticAction strengthX={5} strengthY={4}>
+        {anchor}
+      </MagneticAction>
+    );
+  }
+
+  return anchor;
 }

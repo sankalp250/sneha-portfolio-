@@ -4,6 +4,7 @@ import { IntroSection } from "@/components/sections/IntroSection";
 import { AboutSection } from "@/components/sections/AboutSection";
 import { SkillsSection } from "@/components/sections/SkillsSection";
 import { ContactSection } from "@/components/sections/ContactSection";
+import { PageTransition } from "@/components/motion/PageTransition";
 import { getFeaturedProjects, getPublishedProjectBySlug } from "@/sanity/lib/fetchers";
 import type { SanityProjectDetail } from "@/sanity/types";
 
@@ -16,7 +17,7 @@ export default async function HomePage() {
   ).filter((project): project is SanityProjectDetail => Boolean(project));
 
   return (
-    <>
+    <PageTransition>
       <HeroSection />
       <IntroSection />
       {detailedProjects.length > 0 ? (
@@ -29,6 +30,6 @@ export default async function HomePage() {
       <AboutSection />
       <SkillsSection />
       <ContactSection />
-    </>
+    </PageTransition>
   );
 }

@@ -4,7 +4,9 @@ import { getAllPublishedProjects } from "@/sanity/lib/fetchers";
 import { SanityImage } from "@/components/sanity/SanityImage";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { ImageReveal } from "@/components/motion/ImageReveal";
+import { PageTransition } from "@/components/motion/PageTransition";
 import { ProjectCardHover } from "@/components/motion/ProjectCardHover";
+import { TextStaggerReveal } from "@/components/motion/TextStaggerReveal";
 
 export const metadata: Metadata = {
   title: "Projects",
@@ -16,19 +18,31 @@ export default async function ProjectsIndexPage() {
   const projects = await getAllPublishedProjects();
 
   return (
-    <div className="bg-[var(--color-paper)] text-[var(--color-ink)]">
-      <section className="mx-auto w-full max-w-[1400px] px-6 pt-16 pb-14 md:px-10 md:pt-24 lg:px-12">
-        <p className="font-mono text-xs tracking-[0.16em] text-[var(--color-accent-on-light)] uppercase">
-          Selected Work · Index
-        </p>
-        <h1 className="mt-4 max-w-4xl font-[family-name:var(--font-display)] text-5xl font-semibold tracking-tight leading-[1.02] md:text-7xl">
-          Projects and case studies, clearly separated.
-        </h1>
-        <p className="mt-6 max-w-2xl text-base leading-relaxed text-[var(--color-paper-muted)] md:text-lg">
-          Every project opens two distinct destinations: a showcase page focused on finished UI and
-          design systems, and a case-study page focused on process and decisions.
-        </p>
-      </section>
+    <PageTransition>
+      <div className="bg-[var(--color-paper)] text-[var(--color-ink)]">
+        <section className="mx-auto w-full max-w-[1400px] px-6 pt-16 pb-14 md:px-10 md:pt-24 lg:px-12">
+          <TextStaggerReveal variant="mask">
+            <p
+              data-stagger-line
+              className="font-mono text-xs tracking-[0.16em] text-[var(--color-accent-on-light)] uppercase"
+            >
+              Selected Work · Index
+            </p>
+            <h1
+              data-stagger-line
+              className="mt-4 max-w-4xl font-[family-name:var(--font-display)] text-5xl font-semibold tracking-tight leading-[1.02] md:text-7xl"
+            >
+              Projects and case studies, clearly separated.
+            </h1>
+            <p
+              data-stagger-line
+              className="mt-6 max-w-2xl text-base leading-relaxed text-[var(--color-paper-muted)] md:text-lg"
+            >
+              Every project opens two distinct destinations: a showcase page focused on finished UI and
+              design systems, and a case-study page focused on process and decisions.
+            </p>
+          </TextStaggerReveal>
+        </section>
 
       <section className="mx-auto w-full max-w-[1400px] px-6 pb-24 md:px-10 md:pb-32 lg:px-12">
         {projects.length === 0 ? (
@@ -94,7 +108,11 @@ export default async function ProjectsIndexPage() {
                   </div>
 
                   <div className="flex flex-wrap items-center gap-3 pt-2">
-                    <ButtonLink href={`/projects/${project.slug}`} variant="primary-light">
+                    <ButtonLink
+                      href={`/projects/${project.slug}`}
+                      variant="primary-light"
+                      transitionTypes={["nav-forward"]}
+                    >
                       Explore Project
                       <ArrowUpRight size={16} weight="regular" />
                     </ButtonLink>
@@ -102,6 +120,7 @@ export default async function ProjectsIndexPage() {
                       <ButtonLink
                         href={`/case-studies/${project.caseStudySlug}`}
                         variant="secondary-light"
+                        transitionTypes={["nav-forward"]}
                       >
                         Read Case Study
                         <ArrowUpRight size={16} weight="regular" />
@@ -114,6 +133,7 @@ export default async function ProjectsIndexPage() {
           </div>
         )}
       </section>
-    </div>
+      </div>
+    </PageTransition>
   );
 }

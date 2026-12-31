@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { MagneticAction } from "@/components/motion/MagneticAction";
 
 type ButtonVariant = "primary-dark" | "secondary-dark" | "primary-light" | "secondary-light";
 
@@ -20,11 +21,14 @@ type ButtonLinkProps = {
   children: ReactNode;
   className?: string;
   ariaLabel?: string;
+  transitionTypes?: string[];
+  magnetic?: boolean;
 };
 
 /**
  * Pill-shaped interactive link following the locked radius and contrast system.
- * Includes a crisp lift/press response and nudges trailing icons subtly on hover.
+ * Adds subtle `createAnimatable` magnetic pull on primary buttons and crisp
+ * icon glide on hover while keeping parent pages as Server Components.
  */
 export function ButtonLink({
   href,
@@ -32,14 +36,30 @@ export function ButtonLink({
   children,
   className = "",
   ariaLabel,
+  transitionTypes,
+  magnetic,
 }: ButtonLinkProps) {
-  return (
+  const isPrimary = variant === "primary-dark" || variant === "primary-light";
+  const enableMagnetic = magnetic ?? isPrimary;
+
+  const linkEl = (
     <Link
       href={href}
       aria-label={ariaLabel}
-      className={`group inline-flex items-center justify-center gap-2 rounded-[var(--radius-pill)] px-6 py-3 text-sm font-medium whitespace-nowrap transition-all duration-200 ease-out hover:-translate-y-px active:translate-y-0 active:scale-[0.98] [&_svg]:transition-transform [&_svg]:duration-200 group-hover:[&_svg]:translate-x-0.5 hover:[&_svg]:translate-x-0.5 hover:[&_svg]:-translate-y-0.5 ${VARIANT_CLASSES[variant]} ${className}`}
+      transitionTypes={transitionTypes}
+      className={`group inline-flex items-center justify-center gap-2 rounded-[var(--radius-pill)] px-6 py-3 text-sm font-medium whitespace-nowrap transition-all duration-200 ease-out hover:-translate-y-px active:translate-y-0 active:scale-[0.98] [&_svg]:transition-transform [&_svg]:duration-200 hover:[&_svg]:translate-x-0.5 hover:[&_svg]:-translate-y-0.5 ${VARIANT_CLASSES[variant]} ${className}`}
     >
       {children}
     </Link>
   );
+
+  if (enableMagnetic) {
+    return (
+      <MagneticAction strengthX={5} strengthY={4}>
+        {linkEl}
+      </MagneticAction>
+    );
+  }
+
+  return linkEl;
 }
