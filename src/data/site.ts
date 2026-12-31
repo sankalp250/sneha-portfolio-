@@ -111,6 +111,7 @@ export const SITE_CONFIG = {
       items: [
         "Figma",
         "FigJam",
+        "Canva",
         "Auto Layout",
         "Interactive prototyping",
         "Design handoff",
