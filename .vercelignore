@@ -1,0 +1,11 @@
+*.zip
+imports/**/*.png
+imports/**/*.jpg
+imports/**/*.jpeg
+imports/**/*.webp
+imports/**/*.svg
+sneha.jpeg
+.env.local
+.env.*.local
+node_modules
+.next
